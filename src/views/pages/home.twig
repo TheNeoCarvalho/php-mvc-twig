@@ -1,0 +1,15 @@
+{% extends 'layouts/base.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<main class="container" style="max-width: 720px; margin: 40px auto; font-family: sans-serif;">
+    <h2>Bem-vindo, {{ nome }}!</h2>
+    <p>Este e o painel inicial do sistema.</p>
+
+    <div style="display: flex; gap: 12px; margin-top: 20px;">
+        <a href="{{ base }}/usuarios/criar" style="padding: 10px 14px; border: 1px solid #222; text-decoration: none; color: #222;">Criar usuario</a>
+        <a href="{{ base }}/usuarios" style="padding: 10px 14px; border: 1px solid #666; text-decoration: none; color: #333;">Listar usuarios</a>
+    </div>
+</main>
+{% endblock %}

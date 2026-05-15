@@ -1,0 +1,40 @@
+{% extends 'layouts/base.twig' %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<div class="container p-8">
+    <h1 class="text-2xl py-4">Usuarios</h1>
+    <a href="{{ base }}/usuarios/criar" class="bg-blue-800 text-white p-2">Novo Usuario</a>
+
+<table class="w-full text-left mt-4">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if usuarios is not empty %}
+                {% for usuario in usuarios %}
+                    <tr>
+                        <td>{{ usuario.id }}</td>
+                        <td>{{ usuario.nome }}</td>
+                        <td>{{ usuario.email }}</td>
+                        <td>
+                            <a href="{{ base }}/usuarios/editar/{{ usuario.id }}" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="{{ base }}/usuarios/deletar/{{ usuario.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza?')">Deletar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">Nenhum usuario cadastrado</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
